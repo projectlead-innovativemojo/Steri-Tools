@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import Text from "@/ui/Text";
 
-import circleFlagsUk from "@/public/images/footer/circle-flags_uk.svg";
+import circleFlagsUs from "@/public/images/footer/circle-flags_us.svg";
 
 const Footer = () => {
   return (
@@ -20,7 +20,7 @@ const Footer = () => {
             instruments in real time during procedures.
           </Text>
 
-          {/* Badge: Designed in the UK */}
+          {/* Badge: Designed in the USA */}
           <div
             className="md:inline-flex hidden max-w-[225px] w-full px-[10px] h-[46px] items-center gap-[15px] justify-center rounded-[12px] font-bold text-[18px] leading-[26px] tracking-[0%] text-[#14205A]"
             style={{
@@ -29,13 +29,13 @@ const Footer = () => {
             }}
           >
             <Image
-              src={circleFlagsUk}
+              src={circleFlagsUs}
               alt=""
               width={24}
               height={24}
               className="w-[24px] h-[24px] shrink-0 rounded-full object-cover"
             />
-            Designed in the UK
+            Designed in the USA
           </div>
         </div>
 
@@ -79,7 +79,7 @@ const Footer = () => {
             </button>
           </form>
 
-          {/* Badge: Designed in the UK */}
+          {/* Badge: Designed in the USA */}
           <div
             className="md:hidden inline-flex mt-[53px] max-w-[225px] w-full px-[10px] h-[46px] items-center gap-[15px] justify-center rounded-[12px] font-bold text-[18px] leading-[26px] tracking-[0%] text-[#14205A]"
             style={{
@@ -88,13 +88,13 @@ const Footer = () => {
             }}
           >
             <Image
-              src={circleFlagsUk}
+              src={circleFlagsUs}
               alt=""
               width={24}
               height={24}
               className="w-[24px] h-[24px] shrink-0 rounded-full object-cover"
             />
-            Designed in the UK
+            Designed in the USA
           </div>
         </div>
       </div>

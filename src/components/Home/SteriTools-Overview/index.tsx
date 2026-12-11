@@ -33,7 +33,7 @@ const OVERVIEW_SLIDES = [
   },
   {
     icon: batteryImg,
-    text: "Lightweight, portable and battery powered",
+    text: "Automates point-of-care cleaning",
   },
   {
     icon: personMilitaryImg,
@@ -95,7 +95,7 @@ const SteriToolsOverview = () => {
             <div className="flex flex-col items-center gap-[15px] w-full min-w-0 max-w-[397px] pt-[27px] pb-[30px] px-2">
               <Image src={batteryImg} alt="" width={32} height={32} className="w-8 h-8 object-contain shrink-0" />
               <Text className="text-[#4A5568] md:text-[14px] md:leading-[20px] font-medium text-center min-w-0">
-                Lightweight, portable and battery powered
+                Automates point-of-care cleaning
               </Text>
             </div>
           </div>

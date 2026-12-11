@@ -47,8 +47,8 @@ const Navbar = () => {
               className="flex justify-start space-x-3 rtl:space-x-reverse"
             >
               <Image
-                src="/Logo.svg"
-                alt="SteriTools"
+                src="/logo.png"
+                alt="SteriBasin"
                 width={132}
                 height={132}
               />
