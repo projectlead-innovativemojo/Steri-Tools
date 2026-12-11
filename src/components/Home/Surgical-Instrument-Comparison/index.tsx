@@ -129,10 +129,12 @@ const SurgicalInstrumentComparison = () => {
       minHeight: number;
       scrollLength: number;
     }) => {
+      // Tall enough to always show the full last card (incl. its navy bottom padding)
       const sectionHeightFor = () =>
         Math.max(
           window.innerHeight * opts.ratio + opts.gap + opts.buffer,
-          opts.minHeight
+          opts.minHeight,
+          cards.offsetTop + card4.offsetTop + card4.offsetHeight + 24
         );
       sectionWrapper.style.height = `${sectionHeightFor()}px`;
       sectionWrapper.style.overflow = "hidden";
