@@ -92,8 +92,14 @@ const SECTION_BUFFER = 160;
 const SECTION_BUFFER_MOBILE = 40;
 const SECTION_HEIGHT_MIN_DESKTOP = 680;
 const SECTION_HEIGHT_MIN_MOBILE = 400;
-const SCRUB_SMOOTH = 2.5;
-const TWEEN_EASE = "sine.inOut";
+/** Scrub lag in seconds: cards catch up to the scroll smoothly instead of jumping */
+const SCRUB_SMOOTH = 1.2;
+/** How much scrolling (in screen heights) the whole 4-card sequence takes */
+const SCROLL_LENGTH_DESKTOP = 2.8;
+const SCROLL_LENGTH_MOBILE = 2.2;
+/** Short pause after each card settles, so each one is actually seen */
+const HOLD = 0.6;
+const TWEEN_EASE = "power2.out";
 
 const SurgicalInstrumentComparison = () => {
   const sectionWrapperRef = useRef<HTMLDivElement>(null);
@@ -116,152 +122,82 @@ const SurgicalInstrumentComparison = () => {
 
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 768px)", () => {
-      const vh70 = window.innerHeight * SECTION_VIEWPORT_RATIO;
-      const sectionHeight = Math.max(
-        vh70 + GAP_TO_NEXT_SECTION + SECTION_BUFFER,
-        SECTION_HEIGHT_MIN_DESKTOP
-      );
-      sectionWrapper.style.height = `${sectionHeight}px`;
+    const setup = (opts: {
+      ratio: number;
+      gap: number;
+      buffer: number;
+      minHeight: number;
+      scrollLength: number;
+    }) => {
+      const sectionHeightFor = () =>
+        Math.max(
+          window.innerHeight * opts.ratio + opts.gap + opts.buffer,
+          opts.minHeight
+        );
+      sectionWrapper.style.height = `${sectionHeightFor()}px`;
       sectionWrapper.style.overflow = "hidden";
 
-      gsap.set([card1, card2, card3, card4], { transformOrigin: "top center" });
-      gsap.set(card1, { yPercent: 0, opacity: 1, scale: 1 });
-      gsap.set(card2, { yPercent: 0, opacity: 1, scale: 1 });
-      gsap.set(card3, { yPercent: 0, opacity: 1, scale: 1 });
-      gsap.set(card4, { yPercent: 0, opacity: 1, scale: 1 });
+      gsap.set([card1, card2, card3, card4], {
+        transformOrigin: "top center",
+        force3D: true,
+        yPercent: 0,
+        opacity: 1,
+        scale: 1,
+      });
 
       const tl = gsap.timeline({
+        defaults: { ease: TWEEN_EASE, duration: 1 },
         scrollTrigger: {
           trigger: sectionWrapper,
           pin: true,
           pinSpacing: true,
+          anticipatePin: 1,
           start: "top top",
-          end: `+=${sectionHeight}`,
+          end: () => `+=${window.innerHeight * opts.scrollLength}`,
           scrub: SCRUB_SMOOTH,
           invalidateOnRefresh: true,
-
+          snap: {
+            snapTo: "labelsDirectional",
+            duration: { min: 0.3, max: 0.9 },
+            delay: 0.12,
+            ease: "power1.inOut",
+          },
         },
       });
-
-      const t = (vars: gsap.TweenVars) => ({ ease: TWEEN_EASE, ...vars });
 
       // Card 1 visible
       tl.addLabel("card1");
-      tl.to(card1, t({ yPercent: 0, opacity: 1 }));
+      tl.to({}, { duration: HOLD });
 
       // Card 2 enters from below; card 1 scales down and moves up
-      tl.from(card2, t({ yPercent: 75, opacity: 0 }));
+      tl.from(card2, { yPercent: 75, opacity: 0 });
+      tl.to(card1, { scale: 0.925, yPercent: -0.75 }, "-=0.3");
       tl.addLabel("card2");
-      tl.to(card1, t({ scale: 0.925, yPercent: -0.75, opacity: 1 }), "-=0.3");
-      tl.to(card2, t({ yPercent: 0, opacity: 1 }));
+      tl.to({}, { duration: HOLD });
 
       // Card 3 enters; card 2 scales down and moves up
-      tl.from(card3, t({ yPercent: 75, opacity: 0 }));
+      tl.from(card3, { yPercent: 75, opacity: 0 });
+      tl.to(card2, { scale: 0.95, yPercent: -0.5 }, "-=0.3");
       tl.addLabel("card3");
-      tl.to(card2, t({ scale: 0.95, yPercent: -0.5, opacity: 1 }), "-=0.3");
-      tl.to(card3, t({ yPercent: 0, opacity: 1 }));
+      tl.to({}, { duration: HOLD });
 
       // Card 4 enters; card 3 scales down and moves up
-      tl.from(card4, t({ yPercent: 75, opacity: 0 }));
-      tl.addLabel("card4");
-      tl.to(card3, t({ scale: 0.98, yPercent: -0.4, opacity: 1 }), "-=0.3");
-      tl.to(card4, t({ yPercent: 0, opacity: 1 }));
+      tl.from(card4, { yPercent: 75, opacity: 0 });
+      tl.to(card3, { scale: 0.98, yPercent: -0.4 }, "-=0.3");
 
       // Final stacked state: all back cards scaled and shifted up
-      tl.to(card1, t({ scale: 0.925, yPercent: -1.5, opacity: 0.9 }), "-=0.3");
-      tl.to(card2, t({ scale: 0.95, yPercent: -1.125, opacity: 0.9 }), "-=0.3");
-      tl.to(card3, t({ scale: 0.98, yPercent: -0.85, opacity: 0.9 }), "-=0.3");
-
-      const st = tl.scrollTrigger;
-      let resizeTicker: ReturnType<typeof setTimeout> | null = null;
-      const onResize = () => {
-        if (resizeTicker) return;
-        resizeTicker = setTimeout(() => {
-          resizeTicker = null;
-          const vh = window.innerHeight * SECTION_VIEWPORT_RATIO;
-          const newHeight = Math.max(
-            vh + GAP_TO_NEXT_SECTION + SECTION_BUFFER,
-            SECTION_HEIGHT_MIN_DESKTOP
-          );
-          sectionWrapper.style.height = `${newHeight}px`;
-          if (st?.vars) st.vars.end = `+=${newHeight}`;
-          ScrollTrigger.refresh();
-        }, 150);
-      };
-      window.addEventListener("resize", onResize);
-
-      return () => {
-        window.removeEventListener("resize", onResize);
-        if (resizeTicker) clearTimeout(resizeTicker);
-      };
-    });
-
-    mm.add("(max-width: 767px)", () => {
-      const vhMobile = window.innerHeight * SECTION_VIEWPORT_RATIO_MOBILE;
-      const sectionHeight = Math.max(
-        vhMobile + GAP_TO_NEXT_SECTION_MOBILE + SECTION_BUFFER_MOBILE,
-        SECTION_HEIGHT_MIN_MOBILE
-      );
-      sectionWrapper.style.height = `${sectionHeight}px`;
-      sectionWrapper.style.overflow = "hidden";
-
-      gsap.set([card1, card2, card3, card4], { transformOrigin: "top center" });
-      gsap.set(card1, { yPercent: 0, opacity: 1, scale: 1 });
-      gsap.set(card2, { yPercent: 0, opacity: 1, scale: 1 });
-      gsap.set(card3, { yPercent: 0, opacity: 1, scale: 1 });
-      gsap.set(card4, { yPercent: 0, opacity: 1, scale: 1 });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionWrapper,
-          pin: true,
-          pinSpacing: true,
-          start: "top top",
-          end: `+=${sectionHeight}`,
-          scrub: SCRUB_SMOOTH,
-          invalidateOnRefresh: true,
-
-        },
-      });
-
-      const t = (vars: gsap.TweenVars) => ({ ease: TWEEN_EASE, ...vars });
-
-      tl.addLabel("card1");
-      tl.to(card1, t({ yPercent: 0, opacity: 1 }));
-
-      tl.from(card2, t({ yPercent: 75, opacity: 0 }));
-      tl.addLabel("card2");
-      tl.to(card1, t({ scale: 0.925, yPercent: -0.75, opacity: 1 }), "-=0.3");
-      tl.to(card2, t({ yPercent: 0, opacity: 1 }));
-
-      tl.from(card3, t({ yPercent: 75, opacity: 0 }));
-      tl.addLabel("card3");
-      tl.to(card2, t({ scale: 0.95, yPercent: -0.5, opacity: 1 }), "-=0.3");
-      tl.to(card3, t({ yPercent: 0, opacity: 1 }));
-
-      tl.from(card4, t({ yPercent: 75, opacity: 0 }));
+      tl.to(card1, { scale: 0.925, yPercent: -1.5, opacity: 0.9 }, "-=0.3");
+      tl.to(card2, { scale: 0.95, yPercent: -1.125, opacity: 0.9 }, "<");
+      tl.to(card3, { scale: 0.98, yPercent: -0.85, opacity: 0.9 }, "<");
       tl.addLabel("card4");
-      tl.to(card3, t({ scale: 0.98, yPercent: -0.4, opacity: 1 }), "-=0.3");
-      tl.to(card4, t({ yPercent: 0, opacity: 1 }));
+      tl.to({}, { duration: HOLD });
 
-      tl.to(card1, t({ scale: 0.925, yPercent: -1.5, opacity: 0.9 }), "-=0.3");
-      tl.to(card2, t({ scale: 0.95, yPercent: -1.125, opacity: 0.9 }), "-=0.3");
-      tl.to(card3, t({ scale: 0.98, yPercent: -0.85, opacity: 0.9 }), "-=0.3");
-
-      const st = tl.scrollTrigger;
       let resizeTicker: ReturnType<typeof setTimeout> | null = null;
       const onResize = () => {
         if (resizeTicker) return;
         resizeTicker = setTimeout(() => {
           resizeTicker = null;
-          const vh = window.innerHeight * SECTION_VIEWPORT_RATIO_MOBILE;
-          const newHeight = Math.max(
-            vh + GAP_TO_NEXT_SECTION_MOBILE + SECTION_BUFFER_MOBILE,
-            SECTION_HEIGHT_MIN_MOBILE
-          );
-          sectionWrapper.style.height = `${newHeight}px`;
-          if (st?.vars) st.vars.end = `+=${newHeight}`;
+          sectionWrapper.style.height = `${sectionHeightFor()}px`;
           ScrollTrigger.refresh();
         }, 150);
       };
@@ -271,7 +207,27 @@ const SurgicalInstrumentComparison = () => {
         window.removeEventListener("resize", onResize);
         if (resizeTicker) clearTimeout(resizeTicker);
       };
-    });
+    };
+
+    mm.add("(min-width: 768px)", () =>
+      setup({
+        ratio: SECTION_VIEWPORT_RATIO,
+        gap: GAP_TO_NEXT_SECTION,
+        buffer: SECTION_BUFFER,
+        minHeight: SECTION_HEIGHT_MIN_DESKTOP,
+        scrollLength: SCROLL_LENGTH_DESKTOP,
+      })
+    );
+
+    mm.add("(max-width: 767px)", () =>
+      setup({
+        ratio: SECTION_VIEWPORT_RATIO_MOBILE,
+        gap: GAP_TO_NEXT_SECTION_MOBILE,
+        buffer: SECTION_BUFFER_MOBILE,
+        minHeight: SECTION_HEIGHT_MIN_MOBILE,
+        scrollLength: SCROLL_LENGTH_MOBILE,
+      })
+    );
 
     return () => {
       if (sectionWrapperRef.current) {
