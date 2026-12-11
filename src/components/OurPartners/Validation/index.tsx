@@ -15,6 +15,7 @@ import blueYellowRing from "@/public/images/partners/single-yellow-blue-ring.svg
 const Validation = () => {
   const [showContent, setShowContent] = useState(false);
   const [showNorthsky, setShowNorthsky] = useState(false);
+  const [showOccam, setShowOccam] = useState(false);
 
   return (
     <div className="w-full max-w-[1237px] mx-auto px-5">
@@ -226,6 +227,56 @@ const Validation = () => {
               manufacturing partner
             </Text>
           </div>
+          <Button
+            onclick={() => setShowOccam(!showOccam)}
+            className="w-[190px] h-[50px]  md:flex hidden pb-[30px] md:pb-0"
+          >
+            {showOccam ? "Read Less" : "Read More"}
+          </Button>
+        </div>
+
+        {showOccam && (
+          <>
+            <hr className="border-[0.5px] border-brand-yellow mb-[33px] w-full max-w-[987px] mx-auto hidden md:block" />
+            <Text className="pb-[51px] text-[#FFFFFF] w-full max-w-[264px] md:max-w-[987px] mx-auto ">
+              Occam Design, based in Louisville, Kentucky, is an ISO
+              13485:2016-certified medical device design, engineering, and cGMP
+              contract manufacturing firm. It has more than 15 years of
+              experience taking Class I–III devices from concept through
+              regulatory approval and production.
+              <br />
+              <br />
+              Role in SteriBasin: <br />
+              Occam Design is SteriBasin&apos;s engineering and manufacturing
+              partner, overseeing: <br />
+              ● Prototype engineering – turning SteriBasin from concept into
+              functional prototypes, including the electromechanical base unit,
+              the ultrasonic basin, and the disposable fluid-path cartridge.{" "}
+              <br />
+              ● Design for manufacturability (DFM) – refining the design so
+              SteriBasin is scalable, cost-efficient, and ready for production.{" "}
+              <br />
+              ● Regulatory and quality support – working under its ISO 13485
+              quality system, with design controls and documentation that
+              support the FDA submission path. <br />
+              ● Prototype-to-production manufacturing – carrying SteriBasin from
+              pilot builds into ongoing manufacturing at its Louisville
+              facilities, which include Class 7 cleanrooms and an in-house
+              machine shop and injection molding.
+              <br />
+              <br />
+              Occam Design ensures SteriBasin moves seamlessly from prototype to
+              a manufacturable, regulatory-ready product.
+            </Text>
+          </>
+        )}
+        <div className="">
+          <Button
+            onclick={() => setShowOccam(!showOccam)}
+            className="w-[190px]  h-[50px] md:hidden flex mx-auto "
+          >
+            {showOccam ? "Read Less" : "Read More"}
+          </Button>
         </div>
 
         {/* BlueYellow Rings BG */}
