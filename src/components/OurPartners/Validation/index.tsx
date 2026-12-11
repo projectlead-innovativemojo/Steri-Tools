@@ -60,39 +60,19 @@ const Validation = () => {
         {showContent && (
           <>
             <hr className="border-[0.5px] border-brand-yellow mb-[33px] w-full max-w-[987px] mx-auto hidden md:block" />
-            <Text className="pb-[51px] text-[#FFFFFF] w-full max-w-[264px] md:max-w-[987px] mx-auto ">
-              TestLabs UK is a GLP-certified, ISO 17025-accredited medical
-              device laboratory that specializes in delivering complete
-              validation services for international regulatory approvals. With
-              expertise spanning microbiology, materials science, and electrical
-              safety, TestLabs provides the full suite of testing required for
-              FDA 510(k) and CE Mark submissions.
-              <br />
-              <br />
-              Role in SteriTools:
-              <br />
-              TestLabs serves as SteriTools’ end-to-end validation partner,
-              responsible for:
-              <br />
-              ● Antimicrobial efficacy testing – validating SteriBasinGOTM’s
-              7-log reduction performance against FDA identified SSI-related
-              pathogens. <br />
-              ● Aerosolization testing – assessing airborne particle dispersion
-              and contamination control in surgical settings. <br />
-              ● Sterilization and disinfection validation – verifying repeatable
-              effectiveness across diverse surgical instruments and use cycles.
-              <br />
-              ● Electronics and safety testing – evaluating electrical safety,
-              EMC, and compliance with IEC standards. <br />● Material
-              compatibility and durability studies – confirming device integrity
-              under repeated sterilization and real-world use conditions.
-              <br />
-              <br />
-              By providing comprehensive, regulatory-grade data packages,
-              TestLabs ensures, SteriTools’ devices are fully validated for FDA
-              and CE submission, de-risking approval and enhancing confidence
-              with both regulators and clinical partners.
-            </Text>
+            <div className="font-dmSans md:text-[18px] text-[16px] font-normal leading-[24px] md:leading-[26px] pb-[51px] text-[#FFFFFF] w-full max-w-[264px] md:max-w-[987px] mx-auto">
+              <p>TestLabs UK is a GLP-certified, ISO 17025-accredited medical device laboratory that specializes in delivering complete validation services for international regulatory approvals. With expertise spanning microbiology, materials science, and electrical safety, TestLabs provides the full suite of testing required for FDA 510(k) and CE Mark submissions.</p>
+              <p className="mt-[20px] font-semibold">Role in SteriTools:</p>
+              <p className="mt-[8px]">TestLabs serves as SteriTools’ end-to-end validation partner, responsible for:</p>
+              <ul className="mt-[8px] list-disc pl-[22px] space-y-[8px] marker:text-white">
+                <li>Antimicrobial efficacy testing – validating SteriBasinGOTM’s 7-log reduction performance against FDA identified SSI-related pathogens.</li>
+                <li>Aerosolization testing – assessing airborne particle dispersion and contamination control in surgical settings.</li>
+                <li>Sterilization and disinfection validation – verifying repeatable effectiveness across diverse surgical instruments and use cycles.</li>
+                <li>Electronics and safety testing – evaluating electrical safety, EMC, and compliance with IEC standards.</li>
+                <li>Material compatibility and durability studies – confirming device integrity under repeated sterilization and real-world use conditions.</li>
+              </ul>
+              <p className="mt-[20px]">By providing comprehensive, regulatory-grade data packages, TestLabs ensures, SteriTools’ devices are fully validated for FDA and CE submission, de-risking approval and enhancing confidence with both regulators and clinical partners.</p>
+            </div>
           </>
         )}
         <div className="">
@@ -154,30 +134,18 @@ const Validation = () => {
         {showNorthsky && (
           <>
             <hr className="border-[0.5px] border-brand-yellow mb-[33px] w-full max-w-[987px] mx-auto hidden md:block" />
-            <Text className="pb-[51px] text-[#FFFFFF] w-full max-w-[264px] md:max-w-[987px] mx-auto ">
-              NorthSky Design Limited, based in Sheffield, UK, is a
-              healthcare-focused product design and engineering firm with deep
-              expertise in design-for-manufacturing (DFM) and commercialization.
-              <br />
-              <br />
-              Role in SteriTools: <br />
-              NorthSky is SteriTools’ integrated design and engineering partner,
-              overseeing: <br />
-              ● MVP product engineering – turning SteriBasinGOTM from concept
-              into functional, regulatory-ready prototypes. <br />
-              ● Design for manufacturability (DFM) – ensuring SteriTools
-              products are scalable, cost-efficient, and production-ready from
-              day one. <br />
-              ● Prototype-to-production scaling – managing the handoff from
-              pilot runs to volume manufacturing. <br />● Supply chain
-              integration – leveraging international manufacturing networks
-              across the UK, Europe, Asia, and North America.
-              <br />
-              <br />
-              NorthSky ensures SteriBasinGOTM is clinically effective,
-              ergonomically optimized, and scalable for both defense and
-              civilian markets.
-            </Text>
+            <div className="font-dmSans md:text-[18px] text-[16px] font-normal leading-[24px] md:leading-[26px] pb-[51px] text-[#FFFFFF] w-full max-w-[264px] md:max-w-[987px] mx-auto">
+              <p>NorthSky Design Limited, based in Sheffield, UK, is a healthcare-focused product design and engineering firm with deep expertise in design-for-manufacturing (DFM) and commercialization.</p>
+              <p className="mt-[20px] font-semibold">Role in SteriTools:</p>
+              <p className="mt-[8px]">NorthSky is SteriTools’ integrated design and engineering partner, overseeing:</p>
+              <ul className="mt-[8px] list-disc pl-[22px] space-y-[8px] marker:text-white">
+                <li>MVP product engineering – turning SteriBasinGOTM from concept into functional, regulatory-ready prototypes.</li>
+                <li>Design for manufacturability (DFM) – ensuring SteriTools products are scalable, cost-efficient, and production-ready from day one.</li>
+                <li>Prototype-to-production scaling – managing the handoff from pilot runs to volume manufacturing.</li>
+                <li>Supply chain integration – leveraging international manufacturing networks across the UK, Europe, Asia, and North America.</li>
+              </ul>
+              <p className="mt-[20px]">NorthSky ensures SteriBasinGOTM is clinically effective, ergonomically optimized, and scalable for both defense and civilian markets.</p>
+            </div>
           </>
         )}
         <div className="">
@@ -238,36 +206,18 @@ const Validation = () => {
         {showOccam && (
           <>
             <hr className="border-[0.5px] border-brand-yellow mb-[33px] w-full max-w-[987px] mx-auto hidden md:block" />
-            <Text className="pb-[51px] text-[#FFFFFF] w-full max-w-[264px] md:max-w-[987px] mx-auto ">
-              Occam Design, based in Louisville, Kentucky, is an ISO
-              13485:2016-certified medical device design, engineering, and cGMP
-              contract manufacturing firm. It has more than 15 years of
-              experience taking Class I–III devices from concept through
-              regulatory approval and production.
-              <br />
-              <br />
-              Role in SteriBasin: <br />
-              Occam Design is SteriBasin&apos;s engineering and manufacturing
-              partner, overseeing: <br />
-              ● Prototype engineering – turning SteriBasin from concept into
-              functional prototypes, including the electromechanical base unit,
-              the ultrasonic basin, and the disposable fluid-path cartridge.{" "}
-              <br />
-              ● Design for manufacturability (DFM) – refining the design so
-              SteriBasin is scalable, cost-efficient, and ready for production.{" "}
-              <br />
-              ● Regulatory and quality support – working under its ISO 13485
-              quality system, with design controls and documentation that
-              support the FDA submission path. <br />
-              ● Prototype-to-production manufacturing – carrying SteriBasin from
-              pilot builds into ongoing manufacturing at its Louisville
-              facilities, which include Class 7 cleanrooms and an in-house
-              machine shop and injection molding.
-              <br />
-              <br />
-              Occam Design ensures SteriBasin moves seamlessly from prototype to
-              a manufacturable, regulatory-ready product.
-            </Text>
+            <div className="font-dmSans md:text-[18px] text-[16px] font-normal leading-[24px] md:leading-[26px] pb-[51px] text-[#FFFFFF] w-full max-w-[264px] md:max-w-[987px] mx-auto">
+              <p>Occam Design, based in Louisville, Kentucky, is an ISO 13485:2016-certified medical device design, engineering, and cGMP contract manufacturing firm. It has more than 15 years of experience taking Class I–III devices from concept through regulatory approval and production.</p>
+              <p className="mt-[20px] font-semibold">Role in SteriBasin:</p>
+              <p className="mt-[8px]">Occam Design is SteriBasin&apos;s engineering and manufacturing partner, overseeing:</p>
+              <ul className="mt-[8px] list-disc pl-[22px] space-y-[8px] marker:text-white">
+                <li>Prototype engineering – turning SteriBasin from concept into functional prototypes, including the electromechanical base unit, the ultrasonic basin, and the disposable fluid-path cartridge.</li>
+                <li>Design for manufacturability (DFM) – refining the design so SteriBasin is scalable, cost-efficient, and ready for production.</li>
+                <li>Regulatory and quality support – working under its ISO 13485 quality system, with design controls and documentation that support the FDA submission path.</li>
+                <li>Prototype-to-production manufacturing – carrying SteriBasin from pilot builds into ongoing manufacturing at its Louisville facilities, which include Class 7 cleanrooms and an in-house machine shop and injection molding.</li>
+              </ul>
+              <p className="mt-[20px]">Occam Design ensures SteriBasin moves seamlessly from prototype to a manufacturable, regulatory-ready product.</p>
+            </div>
           </>
         )}
         <div className="">
