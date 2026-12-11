@@ -8,7 +8,6 @@ import Button from "@/ui/Button";
 
 import eee from "@/public/images/partners/eee.svg";
 import peterVonDyck from "@/public/images/partners/peter-von-dyck.jpg";
-import occamDesign from "@/public/images/partners/occam-design.png";
 import yellowDoubleRing from "@/public/images/partners/single-yellow-double-ring.svg";
 import blueYellowRing from "@/public/images/partners/single-yellow-blue-ring.svg";
 
@@ -51,7 +50,7 @@ const partners: Partner[] = [
     key: "eee",
     image: eee,
     alt: "eee",
-    imageClassName: "max-w-[100px] md:max-w-[202px]",
+    imageClassName: "w-[120px] h-[120px] md:w-[160px] md:h-[160px] object-contain",
     title: (
       <>
         Strategic Ecosystem <br className="md:block hidden" />
@@ -66,20 +65,6 @@ const partners: Partner[] = [
         specializes in the end-to-end acceleration of health technology—from
         concept to commercialization—and has a long-standing history of
         successfully launching medical devices.
-      </>
-    ),
-  },
-  {
-    key: "occam-design",
-    image: occamDesign,
-    alt: "Occam Design",
-    imageClassName:
-      "max-w-[160px] md:max-w-[202px] bg-white rounded-[12px] p-3 object-contain",
-    title: (
-      <>
-        Occam Design <br className="md:block hidden" />
-        US based engineering and <br className="md:block hidden" />
-        manufacturing partner
       </>
     ),
   },
@@ -102,7 +87,7 @@ const PartnerCard = ({ partner }: { partner: Partner }) => {
            md:absolute md:left-[29px] md:top-[20px] md:max-w-[75.96px]  /* desktop: positioned */
           "
       />
-      <div className="w-full md:max-w-[987px] mx-auto flex justify-center md:justify-between items-center z-10">
+      <div className="w-full md:max-w-[987px] mx-auto flex justify-center md:justify-between items-center min-h-[260px] z-10">
         <div className="flex gap-[49px] items-center py-[30px] md:flex-row flex-col z-10">
           <Image
             src={partner.image}

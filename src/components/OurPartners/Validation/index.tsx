@@ -8,6 +8,7 @@ import Button from "@/ui/Button";
 
 import testlabs from "@/public/images/partners/testlabs.svg";
 import northsky from "@/public/images/partners/northsky.svg";
+import occamDesign from "@/public/images/partners/occam-design.png";
 import yellowDoubleRing from "@/public/images/partners/single-yellow-double-ring.svg";
 import blueYellowRing from "@/public/images/partners/single-yellow-blue-ring.svg";
 
@@ -116,7 +117,7 @@ const Validation = () => {
       </div>
 
       {/* northsky */}
-      <div className="relative w-full bg-[#14205A] rounded-[24px] mb-[159px] md:mb-[153px]  px-4">
+      <div className="relative w-full bg-[#14205A] rounded-[24px] mb-[108px] md:mb-[146px]  px-4">
         {/* Yellow Rings BG */}
         <Image
           src={yellowDoubleRing}
@@ -193,6 +194,46 @@ const Validation = () => {
           alt="Rings Background"
           className="
           mt-[76px] md:mt-[0]
+          pointer-events-none object-contain
+          mx-auto max-w-[60px] pb-[22px]                   /* mobile: centered */
+          md:absolute md:left-[38.37px] md:bottom-[22px] md:max-w-[56.56px]  /* desktop: positioned */
+          "
+        />
+      </div>
+      {/* occam design */}
+      <div className="relative w-full bg-[#14205A] rounded-[24px] mb-[159px] md:mb-[153px]  px-4">
+        {/* Yellow Rings BG */}
+        <Image
+          src={yellowDoubleRing}
+          alt="Rings Background"
+          className="
+          mb-[49px] md:mb-[0]
+           pointer-events-none object-contain
+           mx-auto max-w-[60px] pt-[20px]            /* mobile: center */
+           md:absolute md:left-[29px] md:top-[20px] md:max-w-[75.96px]  /* desktop: positioned */
+          "
+        />
+
+        <div className="w-full md:max-w-[987px] mx-auto flex justify-center md:justify-between items-center min-h-[260px] z-10">
+          <div className="flex gap-[49px] items-center py-[30px] md:flex-row flex-col z-10">
+            <Image
+              src={occamDesign}
+              alt="Occam Design"
+              className="max-w-[213px] md:max-w-[232px] bg-white rounded-[12px] p-3 object-contain"
+            />
+            <Text className="text-[18px] max-w-[253px] md:max-w-full md:text-[22px] md:leading-[28px] font-semibold font-montserrat text-white md:text-left text-center">
+              US based engineering and <br className="md:block hidden" />
+              manufacturing partner
+            </Text>
+          </div>
+        </div>
+
+        {/* BlueYellow Rings BG */}
+        <Image
+          src={blueYellowRing}
+          alt="Rings Background"
+          className="
+          mt-[50px] md:mt-[0]
           pointer-events-none object-contain
           mx-auto max-w-[60px] pb-[22px]                   /* mobile: centered */
           md:absolute md:left-[38.37px] md:bottom-[22px] md:max-w-[56.56px]  /* desktop: positioned */

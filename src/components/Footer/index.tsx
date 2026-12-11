@@ -22,7 +22,7 @@ const Footer = () => {
 
           {/* Badge: Designed in the USA */}
           <div
-            className="md:inline-flex hidden max-w-[225px] w-full px-[10px] h-[46px] items-center gap-[15px] justify-center rounded-[12px] font-bold text-[18px] leading-[26px] tracking-[0%] text-[#14205A]"
+            className="md:inline-flex hidden w-auto px-[20px] whitespace-nowrap h-[46px] items-center gap-[15px] justify-center rounded-[12px] font-bold text-[18px] leading-[26px] tracking-[0%] text-[#14205A]"
             style={{
               background: "linear-gradient(90deg, #E1B43E 0%, #EDD98A 100%)",
               boxShadow: "0px 20px 30px -10px #26394D",
@@ -81,7 +81,7 @@ const Footer = () => {
 
           {/* Badge: Designed in the USA */}
           <div
-            className="md:hidden inline-flex mt-[53px] max-w-[225px] w-full px-[10px] h-[46px] items-center gap-[15px] justify-center rounded-[12px] font-bold text-[18px] leading-[26px] tracking-[0%] text-[#14205A]"
+            className="md:hidden inline-flex mt-[53px] w-auto px-[20px] whitespace-nowrap h-[46px] items-center gap-[15px] justify-center rounded-[12px] font-bold text-[18px] leading-[26px] tracking-[0%] text-[#14205A]"
             style={{
               background: "linear-gradient(90deg, #E1B43E 0%, #EDD98A 100%)",
               boxShadow: "0px 20px 30px -10px #26394D",
