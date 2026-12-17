@@ -12,6 +12,10 @@ import occamDesign from "@/public/images/partners/occam-design.png";
 import yellowDoubleRing from "@/public/images/partners/single-yellow-double-ring.svg";
 import blueYellowRing from "@/public/images/partners/single-yellow-blue-ring.svg";
 
+// Hidden for now at client request (Dec 2026). Set to true to show again.
+const SHOW_TESTLABS = false;
+const SHOW_NORTHSKY = false;
+
 const Validation = () => {
   const [showContent, setShowContent] = useState(false);
   const [showNorthsky, setShowNorthsky] = useState(false);
@@ -23,6 +27,7 @@ const Validation = () => {
         Validation & <span className="text-brand-yellow"> Design Partners </span>
       </Text>
 
+      {SHOW_TESTLABS && (<>
       {/* test labs */}
       <div className="relative w-full bg-[#14205A] rounded-[24px] mb-[108px] md:mb-[146px]  px-4">
         {/* Yellow Rings BG */}
@@ -97,6 +102,8 @@ const Validation = () => {
         />
       </div>
 
+      </>)}
+      {SHOW_NORTHSKY && (<>
       {/* northsky */}
       <div className="relative w-full bg-[#14205A] rounded-[24px] mb-[108px] md:mb-[146px]  px-4">
         {/* Yellow Rings BG */}
@@ -169,6 +176,7 @@ const Validation = () => {
           "
         />
       </div>
+      </>)}
       {/* occam design */}
       <div className="relative w-full bg-[#14205A] rounded-[24px] mb-[159px] md:mb-[153px]  px-4">
         {/* Yellow Rings BG */}

@@ -18,6 +18,7 @@ type Partner = {
   imageClassName: string;
   title: React.ReactNode;
   content?: React.ReactNode;
+  hidden?: boolean;
 };
 
 const partners: Partner[] = [
@@ -48,6 +49,7 @@ const partners: Partner[] = [
   },
   {
     key: "eee",
+    hidden: true, // Hidden for now at client request (Dec 2026)
     image: eee,
     alt: "eee",
     imageClassName: "w-[120px] h-[120px] md:w-[160px] md:h-[160px] object-contain",
@@ -147,7 +149,7 @@ const MeetPatrtners = () => {
       <Text as="h2" className="mb-[57px] md:mb-[85px] text-center">
         Meet Our <span className="text-brand-yellow"> Partners </span>
       </Text>
-      {partners.map((partner) => (
+      {partners.filter((p) => !p.hidden).map((partner) => (
         <PartnerCard key={partner.key} partner={partner} />
       ))}
     </div>
